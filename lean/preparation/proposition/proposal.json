@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $D,d,N$ be positive integers.",
+      "id": "positive-parameters",
+      "lean_fragment": "∀ D d N : ℕ, 0 < D → 0 < d → 0 < N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D,d,N$ be positive integers. For an arbitrary tuple of $d$ complex $D\\times D$ matrices $M=(M_0,\\ldots,M_{d-1})$, define the tensor $T_N(M)\\in(\\mathbb C^d)^{\\otimes N}$ by its coefficients in the standard tensor basis\n$$\n(T_N(M))_{i_1,\\ldots,i_N}=\\operatorname{tr}(M_{i_1}\\cdots M_{i_N}),\n\\qquad 0\\le i_1,\\ldots,i_N<d.\n$$",
+      "id": "trace-coefficients",
+      "lean_fragment": "noncomputable def umpsTraceWord (D d N : ℕ) (M : Fin d → Matrix (Fin D) (Fin D) ℂ)\n    (i : Fin N → Fin d) : ℂ :=\n  ((List.ofFn fun k => M (i k)).prod).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathrm{uMPS}(D,d,N)$ be the image of this map",
+      "id": "parametrized-image",
+      "lean_fragment": "noncomputable def umpsTraceImage (D d N : ℕ) : Set ((Fin N → Fin d) → ℂ) :=\n  Set.range (umpsTraceWord D d N)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\operatorname{Cyc}^N(\\mathbb C^d)$ be the linear subspace of tensors fixed by cyclic rotation of the $N$ factors.",
+      "id": "cyclic-space",
+      "lean_fragment": "(Module.finrank ℂ ((LinearMap.funLeft ℂ ℂ\n          (fun i : Fin N → Fin d => i ∘ finRotate N)).fixedSubmodule)) : ℕ) : WithBot ℕ∞)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The same tuple $M$ is used at every site. The dimension on the left is the Krull dimension of the affine coordinate ring of the Zariski closure.",
+      "id": "closure-dimension",
+      "lean_fragment": "noncomputable def umpsVarietyDim {σ : Type*} (s : Set (σ → ℂ)) : WithBot ℕ∞ :=\n  ringKrullDim (MvPolynomial σ ℂ ⧸ MvPolynomial.vanishingIdeal ℂ s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the Zariski closure of $\\mathrm{uMPS}(D,d,N)$ have the expected dimension for every such triple?\n$$\n\\dim \\overline{\\mathrm{uMPS}(D,d,N)}^{\\,\\mathrm{Zar}}\n=\\min\\!\\left\\{(d-1)D^2+1,\\ \\dim_{\\mathbb C}\\operatorname{Cyc}^N(\\mathbb C^d)\\right\\}.\n$$",
+      "id": "expected-dimension",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ D d N : ℕ, 0 < D → 0 < d → 0 < N →\n    umpsVarietyDim (umpsTraceImage D d N) =\n      ((min ((d - 1) * D ^ 2 + 1)\n        (Module.finrank ℂ ((LinearMap.funLeft ℂ ℂ\n          (fun i : Fin N → Fin d => i ∘ finRotate N)).fixedSubmodule)) : ℕ) : WithBot ℕ∞)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a129fcf681e52319886543810687ca285ebcffe3",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the universal equality of Conjecture 2.14 as the Krull dimension of the closure of the trace-word image, compared with the minimum of the two bounds in Definition 2.12.",
+      "credit": "Czapliński, Michałek, and Seynnaeve posed Conjecture 2.14 in arXiv:1904.07563v1. Their Proposition 2.8, Remark 2.11, and Definition 2.12 imply the two-site counterexample. TrureTuring supplies the formal refutation.",
+      "motivation": "The question tests whether the loss of parameters under simultaneous conjugation and the restriction to cyclic tensors account for the dimension of the full trace image.",
+      "statement": "Let $D,d,N$ be positive integers. For an arbitrary tuple of $d$ complex $D\\times D$ matrices $M=(M_0,\\ldots,M_{d-1})$, define the tensor $T_N(M)\\in(\\mathbb C^d)^{\\otimes N}$ by its coefficients in the standard tensor basis\n$$\n(T_N(M))_{i_1,\\ldots,i_N}=\\operatorname{tr}(M_{i_1}\\cdots M_{i_N}),\n\\qquad 0\\le i_1,\\ldots,i_N<d.\n$$\nLet $\\mathrm{uMPS}(D,d,N)$ be the image of this map, and let $\\operatorname{Cyc}^N(\\mathbb C^d)$ be the linear subspace of tensors fixed by cyclic rotation of the $N$ factors.\n\nDoes the Zariski closure of $\\mathrm{uMPS}(D,d,N)$ have the expected dimension for every such triple?\n$$\n\\dim \\overline{\\mathrm{uMPS}(D,d,N)}^{\\,\\mathrm{Zar}}\n=\\min\\!\\left\\{(d-1)D^2+1,\\ \\dim_{\\mathbb C}\\operatorname{Cyc}^N(\\mathbb C^d)\\right\\}.\n$$",
+      "title": "Czapliński–Michałek–Seynnaeve Conjecture 2.14 on the Expected Dimension of Uniform Matrix Product States"
+    },
+    "zh": {
+      "contribution": "冻结目标把猜想 2.14 的全称等式写成迹词像的 Zariski 闭包的坐标环 Krull 维数，与定义 2.12 两项维数上界的最小值相等。",
+      "credit": "Czapliński、Michałek 与 Seynnaeve 在 arXiv:1904.07563v1 提出猜想 2.14。该版命题 2.8、注 2.11 和定义 2.12 蕴含两格点反例。TrureTuring 给出完整形式化否证。",
+      "motivation": "这条猜想检验同时共轭引起的参数冗余与张量的循环对称性是否足以确定整个迹参数化像的维数。",
+      "statement": "设 $D,d,N$ 为正整数。对任意由 $d$ 个复 $D\\times D$ 矩阵组成的元组 $M=(M_0,\\ldots,M_{d-1})$，用张量标准基下的系数定义 $T_N(M)\\in(\\mathbb C^d)^{\\otimes N}$。\n$$\n(T_N(M))_{i_1,\\ldots,i_N}=\\operatorname{tr}(M_{i_1}\\cdots M_{i_N}),\n\\qquad 0\\le i_1,\\ldots,i_N<d.\n$$\n记该映射的像为 $\\mathrm{uMPS}(D,d,N)$，记在 $N$ 个因子循环移位下保持不变的张量所成的线性子空间为 $\\operatorname{Cyc}^N(\\mathbb C^d)$。\n\n对所有这样的三元组，$\\mathrm{uMPS}(D,d,N)$ 的 Zariski 闭包是否都达到期望维数？\n$$\n\\dim \\overline{\\mathrm{uMPS}(D,d,N)}^{\\,\\mathrm{Zar}}\n=\\min\\!\\left\\{(d-1)D^2+1,\\ \\dim_{\\mathbb C}\\operatorname{Cyc}^N(\\mathbb C^d)\\right\\}.\n$$",
+      "title": "Czapliński–Michałek–Seynnaeve 关于均匀矩阵乘积态期望维数的猜想 2.14"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-180909-1C31-CMSUniformMatrixProductStatesExpectedDimension",
+  "review_scope": {
+    "boundary_cases": "The source includes D = 1, d = 1, N = 1 and two sites. The Lean positivity premises exclude zero and keep each of these positive cases, including the two-site counterexample.",
+    "correspondence": {
+      "conclusion": "For every positive triple, the coordinate-ring Krull dimension of the image closure equals the minimum of (d − 1)D² + 1 and the complex dimension of the cyclic fixed subspace.",
+      "correspondence": "The standard tensor basis identifies tensors with complex coefficient functions indexed by Fin N → Fin d. The word product, set range, vanishing-ideal quotient, and rotation fixed submodule under this identification give the objects in the source.",
+      "definitions": "Definition 2.1 and equation (1) give the complex trace parametrization. Page 5 specifies the cyclic subspace and closure. Definition 2.12 on p. 6 gives the dimension equality.",
+      "hypotheses": "The hypothesis is positivity of the bond dimension D, physical dimension d, and number of sites N. The parametrization uses an arbitrary complex matrix tuple shared across all sites.",
+      "reviewer": "site-review-MB3yfdyDMcBdXlUhMisKNI9vVJLI3QXf8gxjKk4oXwA",
+      "scope": "The target is the affirmative universal equality of Conjecture 2.14. The parameter classifications on pp. 5–6 and the surjectivity question on p. 10 are separate. Proposition 2.8 provides a written result that implies a counterexample to this equality.",
+      "source_statement": "Conjecture 2.14 of arXiv:1904.07563v1, p. 7, asks for expected dimension at every choice of the positive parameters defined in Definition 2.1 on p. 4."
+    },
+    "dependencies": "The presentation uses the trace parametrization, the Zariski closure and the cyclic fixed space. The frozen Lean file imports Mathlib for its definitions. The separate solution cites TrureTuring at its own fixed revision.",
+    "domains": "The scalars are complex. The three dimensions are positive naturals. Parameters are d-tuples of D by D matrices, and all output coordinates are indexed by length-N words in d symbols.",
+    "nonvacuity": "The parameter space contains the zero tuple for every permitted triple. With the first matrix the identity and all other matrices zero, the all-zero word coefficient is D, so the image also contains a nonzero tensor.",
+    "preparer": "site-publication-a129fcf681e52319886543810687ca285ebcffe3",
+    "reviewer": "site-review-MB3yfdyDMcBdXlUhMisKNI9vVJLI3QXf8gxjKk4oXwA",
+    "source_sha256": "ffe09e423ae7b560e010d1435499f1af9be246329800984670d586d68fda56d8",
+    "target_digest": "f579e325e67ccb335deaeace483cfa4a89bdd8631babeabc1c6456ae391b40ad"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Adam Czapliński",
+      "Mateusz Michałek",
+      "Tim Seynnaeve"
+    ],
+    "locator": "§2, Conjecture 2.14, p. 7. Definition 2.1 and equation (1), p. 4, give the trace parametrization. Page 5 defines the cyclic space and image closure. Proposition 2.10 and Definition 2.12, p. 6, give the dimension bound and the expected-dimension equality.",
+    "path": "README.md",
+    "prior_credit": "Czapliński, Michałek, and Seynnaeve state the equality as Conjecture 2.14. At $(D,d,N)=(2,5,2)$, their Proposition 2.8 identifies the image with the singular symmetric $5\\times 5$ matrices, a proper closed subset of the cyclic space of dimension $15$. The expected dimension is $15$ at this triple. The cited TrureTuring declaration gives the formal refutation of the universal equality.",
+    "revision": "a129fcf681e52319886543810687ca285ebcffe3",
+    "sha256": "ffe09e423ae7b560e010d1435499f1af9be246329800984670d586d68fda56d8"
+  },
+  "source_digest": "ffe09e423ae7b560e010d1435499f1af9be246329800984670d586d68fda56d8",
+  "sources": {
+    "README.md": {
+      "sha256": "ffe09e423ae7b560e010d1435499f1af9be246329800984670d586d68fda56d8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The coefficient for a word of length `N`, using the same matrix tuple at every site. -/\nnoncomputable def umpsTraceWord (D d N : ℕ) (M : Fin d → Matrix (Fin D) (Fin D) ℂ)\n    (i : Fin N → Fin d) : ℂ :=\n  ((List.ofFn fun k => M (i k)).prod).trace\n\n/-- The image of the periodic uniform matrix product state parametrization. -/\nnoncomputable def umpsTraceImage (D d N : ℕ) : Set ((Fin N → Fin d) → ℂ) :=\n  Set.range (umpsTraceWord D d N)\n\n/-- Krull dimension of the coordinate ring of the Zariski closure. -/\nnoncomputable def umpsVarietyDim {σ : Type*} (s : Set (σ → ℂ)) : WithBot ℕ∞ :=\n  ringKrullDim (MvPolynomial σ ℂ ⧸ MvPolynomial.vanishingIdeal ℂ s)\n\n/-- Czapliński–Michałek–Seynnaeve, Conjecture 2.14 in arXiv:1904.07563v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ D d N : ℕ, 0 < D → 0 < d → 0 < N →\n    umpsVarietyDim (umpsTraceImage D d N) =\n      ((min ((d - 1) * D ^ 2 + 1)\n        (Module.finrank ℂ ((LinearMap.funLeft ℂ ℂ\n          (fun i : Fin N → Fin d => i ∘ finRotate N)).fixedSubmodule)) : ℕ) : WithBot ℕ∞)\n",
+    "state": "preparing",
+    "target_digest": "f579e325e67ccb335deaeace483cfa4a89bdd8631babeabc1c6456ae391b40ad"
+  },
+  "target_id": "proposition"
+}

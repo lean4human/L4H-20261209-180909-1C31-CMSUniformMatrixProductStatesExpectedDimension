@@ -24,6 +24,30 @@
           "value": "该猜想检验同时共轭造成的参数冗余与张量的循环对称性是否足以确定张量族的维数。"
         }
       },
+      "review": {
+        "boundary_cases": "The source includes D = 1, d = 1, N = 1 and two sites. The Lean positivity premises exclude zero and keep each of these positive cases, including the two-site counterexample.",
+        "correspondence": {
+          "conclusion": "For every positive triple, the coordinate-ring Krull dimension of the image closure equals the minimum of (d − 1)D² + 1 and the complex dimension of the cyclic fixed subspace.",
+          "correspondence": "The standard tensor basis identifies tensors with complex coefficient functions indexed by Fin N → Fin d. The word product, set range, vanishing-ideal quotient, and rotation fixed submodule under this identification give the objects in the source.",
+          "definitions": "Definition 2.1 and equation (1) give the complex trace parametrization. Page 5 specifies the cyclic subspace and closure. Definition 2.12 on p. 6 gives the dimension equality.",
+          "hypotheses": "The hypothesis is positivity of the bond dimension D, physical dimension d, and number of sites N. The parametrization uses an arbitrary complex matrix tuple shared across all sites.",
+          "reviewer": "site-review-MB3yfdyDMcBdXlUhMisKNI9vVJLI3QXf8gxjKk4oXwA",
+          "scope": "The target is the affirmative universal equality of Conjecture 2.14. The parameter classifications on pp. 5–6 and the surjectivity question on p. 10 are separate. Proposition 2.8 provides a written result that implies a counterexample to this equality.",
+          "source_statement": "Conjecture 2.14 of arXiv:1904.07563v1, p. 7, asks for expected dimension at every choice of the positive parameters defined in Definition 2.1 on p. 4."
+        },
+        "dependencies": "The presentation uses the trace parametrization, the Zariski closure and the cyclic fixed space. The frozen Lean file imports Mathlib for its definitions. The separate solution cites TrureTuring at its own fixed revision.",
+        "domains": "The scalars are complex. The three dimensions are positive naturals. Parameters are d-tuples of D by D matrices, and all output coordinates are indexed by length-N words in d symbols.",
+        "evidence": {
+          "audit_sha256": "300df4abb1747c14ea3164b2bcbd2133eb7c74d4c456d34964ab1205af484251",
+          "owner_pull_request": 1,
+          "proposal_sha256": "026366828c31d18dc82ae8216c664a00fdcd7baebe21256cac2e7f908257ebfc"
+        },
+        "nonvacuity": "The parameter space contains the zero tuple for every permitted triple. With the first matrix the identity and all other matrices zero, the all-zero word coefficient is D, so the image also contains a nonzero tensor.",
+        "preparer": "site-publication-a129fcf681e52319886543810687ca285ebcffe3",
+        "reviewer": "site-review-MB3yfdyDMcBdXlUhMisKNI9vVJLI3QXf8gxjKk4oXwA",
+        "source_sha256": "ffe09e423ae7b560e010d1435499f1af9be246329800984670d586d68fda56d8",
+        "target_digest": "f579e325e67ccb335deaeace483cfa4a89bdd8631babeabc1c6456ae391b40ad"
+      },
       "source": {
         "authors": [
           "Adam Czapliński",
@@ -36,7 +60,7 @@
         "revision": "a129fcf681e52319886543810687ca285ebcffe3",
         "sha256": "ffe09e423ae7b560e010d1435499f1af9be246329800984670d586d68fda56d8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f579e325e67ccb335deaeace483cfa4a89bdd8631babeabc1c6456ae391b40ad"
     }
   }
