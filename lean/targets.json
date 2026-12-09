@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180909-1C31-CMSUniformMatrixProductStatesExpectedDimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $D,d,N$ be positive integers. For an arbitrary tuple of $d$ complex $D\\times D$ matrices $M=(M_0,\\ldots,M_{d-1})$, define the tensor $T_N(M)\\in(\\mathbb C^d)^{\\otimes N}$ by its coefficients in the standard tensor basis\n$$\n(T_N(M))_{i_1,\\ldots,i_N}=\\operatorname{tr}(M_{i_1}\\cdots M_{i_N}),\n\\qquad 0\\le i_1,\\ldots,i_N<d.\n$$\nLet $\\mathrm{uMPS}(D,d,N)$ be the image of this map, and let $\\operatorname{Cyc}^N(\\mathbb C^d)$ be the linear subspace of tensors fixed by cyclic rotation of the $N$ factors.\n\nDoes the Zariski closure of $\\mathrm{uMPS}(D,d,N)$ have the expected dimension for every such triple?\n$$\n\\dim \\overline{\\mathrm{uMPS}(D,d,N)}^{\\,\\mathrm{Zar}}\n=\\min\\!\\left\\{(d-1)D^2+1,\\ \\dim_{\\mathbb C}\\operatorname{Cyc}^N(\\mathbb C^d)\\right\\}.\n$$",
+          "title": "Czapliński–Michałek–Seynnaeve Conjecture 2.14 on the Expected Dimension of Uniform Matrix Product States",
+          "value": "The conjecture tests whether simultaneous conjugation and cyclic symmetry account for the dimension of the family of tensors."
+        },
+        "zh": {
+          "statement": "设 $D,d,N$ 为正整数。对任意由 $d$ 个复 $D\\times D$ 矩阵组成的元组 $M=(M_0,\\ldots,M_{d-1})$，用张量标准基下的系数定义 $T_N(M)\\in(\\mathbb C^d)^{\\otimes N}$。\n$$\n(T_N(M))_{i_1,\\ldots,i_N}=\\operatorname{tr}(M_{i_1}\\cdots M_{i_N}),\n\\qquad 0\\le i_1,\\ldots,i_N<d.\n$$\n记该映射的像为 $\\mathrm{uMPS}(D,d,N)$，记在 $N$ 个因子循环移位下保持不变的张量所成的线性子空间为 $\\operatorname{Cyc}^N(\\mathbb C^d)$。\n\n对所有这样的三元组，$\\mathrm{uMPS}(D,d,N)$ 的 Zariski 闭包是否都达到期望维数？\n$$\n\\dim \\overline{\\mathrm{uMPS}(D,d,N)}^{\\,\\mathrm{Zar}}\n=\\min\\!\\left\\{(d-1)D^2+1,\\ \\dim_{\\mathbb C}\\operatorname{Cyc}^N(\\mathbb C^d)\\right\\}.\n$$",
+          "title": "Czapliński–Michałek–Seynnaeve 关于均匀矩阵乘积态期望维数的猜想 2.14",
+          "value": "该猜想检验同时共轭造成的参数冗余与张量的循环对称性是否足以确定张量族的维数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Adam Czapliński",
+          "Mateusz Michałek",
+          "Tim Seynnaeve"
+        ],
+        "locator": "§2, Conjecture 2.14, p. 7. Definition 2.1 and equation (1), p. 4, give the trace parametrization. Page 5 defines the cyclic space and image closure. Proposition 2.10 and Definition 2.12, p. 6, give the dimension bound and the expected-dimension equality.",
+        "path": "README.md",
+        "prior_credit": "Czapliński, Michałek, and Seynnaeve state the equality as Conjecture 2.14. At $(D,d,N)=(2,5,2)$, their Proposition 2.8 identifies the image with the singular symmetric $5\\times 5$ matrices, a proper closed subset of the cyclic space of dimension $15$. The expected dimension is $15$ at this triple. The cited TrureTuring declaration gives the formal refutation of the universal equality.",
+        "revision": "a129fcf681e52319886543810687ca285ebcffe3",
+        "sha256": "ffe09e423ae7b560e010d1435499f1af9be246329800984670d586d68fda56d8"
+      },
+      "state": "preparing",
+      "target_digest": "f579e325e67ccb335deaeace483cfa4a89bdd8631babeabc1c6456ae391b40ad"
+    }
+  }
 }
