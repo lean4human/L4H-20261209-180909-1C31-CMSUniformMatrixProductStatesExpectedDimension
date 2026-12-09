@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The parameters can attain one individually and N can equal two. Zero is excluded by the premises.",
+      "clause": "positive-parameters",
+      "conclusion": "The expected-dimension equality applies to each positive triple chosen by this quantifier.",
+      "definitions": "D is the bond dimension, d is the number of symbols, and N is the number of sites.",
+      "dependencies": "Definition 2.1 on p. 4 specifies the domain referred to by Conjecture 2.14 on p. 7.",
+      "hypotheses": "Definition 2.1 takes D, d and N from the positive naturals, expressed by three positivity premises.",
+      "nonvacuity": "The triple (1, 1, 1) satisfies all three premises, and the two-site triple (2, 5, 2) does too.",
+      "quantifiers": "All three natural parameters are universally quantified in the order D, d, N.",
+      "scope_and_credit": "This parameter scope is the one used by Czapliński, Michałek, and Seynnaeve in the fixed first arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 1 the coefficient is one matrix trace, and at d = 1 the only word is all zero.",
+      "clause": "trace-coefficients",
+      "conclusion": "The coefficient is the trace of the ordered product M at i₁ through M at iₙ, as in the standard tensor basis.",
+      "definitions": "Each matrix has complex entries indexed by Fin D. List.ofFn enumerates the sites in order, and the product is followed by trace.",
+      "dependencies": "The standard tensor basis and Definition 2.1, equation (1) on p. 4, identify coefficients with functions on the finite word type.",
+      "hypotheses": "The same function M supplies the entire tuple for every site, and each letter lies in Fin d.",
+      "nonvacuity": "The zero tuple exists. Choosing M₀ as the identity gives the all-zero word coefficient D over ℂ.",
+      "quantifiers": "For a fixed positive triple the matrix tuple is arbitrary, and a coefficient is defined for each length-N word.",
+      "scope_and_credit": "This is the periodic uniform map used in the paper. Remark 2.2 explains the site-independent tuple.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition keeps the two-site family and the one-dimensional bond case from Proposition 2.8.",
+      "clause": "parametrized-image",
+      "conclusion": "Membership means that some such tuple realizes the complete coefficient function, as in uMPS(D, d, N).",
+      "definitions": "Set.range assigns the set of coefficient functions attained by the trace-word map.",
+      "dependencies": "The Lean range applies umpsTraceWord of the preceding clause. Definition 2.1 describes the same polynomial image.",
+      "hypotheses": "All word coordinates and every tuple from the stated complex matrix space are allowed.",
+      "nonvacuity": "The zero tensor is realized by the zero tuple at each positive site count.",
+      "quantifiers": "The range is taken over all complex matrix tuples for the fixed triple.",
+      "scope_and_credit": "The image belongs to the original definition on p. 4. Its topology is addressed by the separate Question 2.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one site rotation is the identity. For two sites it swaps the two factors, giving the symmetric tensors.",
+      "clause": "cyclic-space",
+      "conclusion": "The complex finrank of the fixed submodule equals the dimension of the cyclic tensor subspace in the paper.",
+      "definitions": "Cyclic rotation of tensor factors acts on the word labels. The coordinate action is precomposition by the corresponding cyclic permutation.",
+      "dependencies": "The source identifies the cyclic subspace on p. 5 and uses its dimension in Definition 2.12. Trace is invariant under cyclic rotation of a product.",
+      "hypotheses": "Use complex coefficient functions and the one-step rotation of Fin N. Invariance under the generator is equivalent to invariance under all powers.",
+      "nonvacuity": "The all-zero word is a singleton orbit of the rotation, giving an invariant nonzero coefficient function.",
+      "quantifiers": "The fixed-point condition applies to every word at the given site count.",
+      "scope_and_credit": "The fixed subspace encodes the paper's ambient space over ℂ. The surjectivity question asks when the image equals this space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the image is closed, as in Proposition 2.8 at two sites, this quotient is already the coordinate ring of the image.",
+      "clause": "closure-dimension",
+      "conclusion": "Lean's ringKrullDim of that quotient is the affine variety dimension on the left of Definition 2.12.",
+      "definitions": "The affine coordinate ring is the multivariate polynomial ring over ℂ in the word coordinates modulo the ideal of polynomials vanishing on the image.",
+      "dependencies": "Page 5 distinguishes the constructible image from its algebraic closure, and Definition 2.12 uses the dimension of that variety.",
+      "hypotheses": "Every polynomial vanishing on the image also vanishes on its Zariski closure, since the polynomial zero locus is closed.",
+      "nonvacuity": "The zero tensor lies in the image, so evaluation at zero witnesses that its vanishing ideal is proper.",
+      "quantifiers": "For each permitted triple the dimension is taken for the entire image closure.",
+      "scope_and_credit": "The quotient expresses the affine variety dimension used by the authors. The fixed result uses the same vanishing ideal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The complex triple (2, 5, 2) lies in scope. The cyclic space has dimension 15 and the two-site image lies in its proper closed singular locus.",
+      "clause": "expected-dimension",
+      "conclusion": "The conjecture asks for equality with the minimum. Lean casts the natural-valued minimum into the same dimension type as the left side.",
+      "definitions": "The left is the Krull dimension of the image closure. The two entries of the minimum are the parameter bound and the complex cyclic-space dimension.",
+      "dependencies": "Proposition 2.10 gives the upper bound, Definition 2.12 specifies equality, and Conjecture 2.14 quantifies it over the entire positive domain.",
+      "hypotheses": "Because d is positive, the natural subtraction d − 1 agrees with the integer expression in Definition 2.12.",
+      "nonvacuity": "Every permitted triple admits matrix tuples. The two-site comparison between dimension at most 14 and expected dimension 15 shows the universal claim has substantive content.",
+      "quantifiers": "The equality follows all three positive parameter premises and is asserted for every such triple.",
+      "scope_and_credit": "The paper's Proposition 2.8 together with Remark 2.11 and Definition 2.12 implies a counterexample. The fixed TrureTuring result proves the negation of the universal claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "026366828c31d18dc82ae8216c664a00fdcd7baebe21256cac2e7f908257ebfc",
+  "repository": "lean4human/L4H-20261209-180909-1C31-CMSUniformMatrixProductStatesExpectedDimension",
+  "reviewer_operation": "site-review-MB3yfdyDMcBdXlUhMisKNI9vVJLI3QXf8gxjKk4oXwA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the original affirmative universal claim at Conjecture 2.14 of arXiv:1904.07563v1 against the frozen README and Target. Definition 2.1 fixes the positive parameter domain and the complex trace-word map. The source distinguishes the image, its closure and the cyclic fixed subspace on p. 5. Definition 2.12 gives the exact minimum with the two terms from Proposition 2.10. The six clause mappings cover these objects and the full equality. Proposition 2.8 provides the two-site rank description that implies a counterexample. The fixed TrureTuring result supplies the separate formal disproof.",
+  "source_digest": "ffe09e423ae7b560e010d1435499f1af9be246329800984670d586d68fda56d8",
+  "target_id": "proposition"
+}
